@@ -32,13 +32,13 @@ import androidx.compose.runtime.setValue
 object AnsuColors {
     // Pure black when the AMOLED switch in Appearance is on (state, so every screen redraws at once).
     private var amoledState by mutableStateOf(false)
-    val Background: Color get() = if (amoledState) Color.Black else Color(0xFF07080B)
-    val BackgroundElevated: Color get() = if (amoledState) Color(0xFF050506) else Color(0xFF0F1015)
+    val Background: Color get() = if (amoledState) Color.Black else Color(0xFF0C0A14)
+    val BackgroundElevated: Color get() = if (amoledState) Color(0xFF050506) else Color(0xFF151221)
 
     fun setAmoled(enabled: Boolean) {
         amoledState = enabled
     }
-    val SurfaceGlassBase = Color(0xFF1B1D27)
+    val SurfaceGlassBase = Color(0xFF231E36)
     val StrokeGlass = Color(0xFFFFFFFF).copy(alpha = 0.08f)
 
     // The accent is state, so every screen reading it redraws the moment a new palette is picked.
@@ -60,9 +60,9 @@ object AnsuColors {
         accentEndState = end
     }
 
-    val TextPrimary = Color(0xFFF3F4F6)
-    val TextSecondary = Color(0xFFA0A3B1)
-    val TextTertiary = Color(0xFF6B6E7C)
+    val TextPrimary = Color(0xFFF4F1FC)
+    val TextSecondary = Color(0xFFACA5C2)
+    val TextTertiary = Color(0xFF756E8C)
 
     val ScoreGreen = Color(0xFF4CD137)
     val Error = Color(0xFFE0605A)
