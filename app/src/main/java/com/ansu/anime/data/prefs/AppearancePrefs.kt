@@ -576,6 +576,8 @@ enum class AccentPalette(val key: String, val label: String, val color: Color, v
     ORANGE("orange", "Orange", Color(0xFFF2792B)),
     ROSE("rose", "Rose", Color(0xFFE8456B)),
     VIOLET("violet", "Violet", Color(0xFF7C5CE6)),
+    // The default. Light, so text on it switches to dark (see AnsuColors.OnAccent).
+    LAVENDER("lavender", "Lavender", Color(0xFFC3B1F5)),
     // Added later; kept mid-tone because the text on an accent is white for every colour except White.
     RED("red", "Red", Color(0xFFE5393B)),
     CRIMSON("crimson", "Crimson", Color(0xFFB3202F)),
@@ -607,6 +609,6 @@ enum class AccentPalette(val key: String, val label: String, val color: Color, v
     val isMulti: Boolean get() = end != null
 
     companion object {
-        fun fromKey(key: String?): AccentPalette = entries.firstOrNull { it.key == key } ?: WHITE
+        fun fromKey(key: String?): AccentPalette = entries.firstOrNull { it.key == key } ?: LAVENDER
     }
 }
