@@ -232,6 +232,7 @@ fun AboutScreen(container: AppContainer, navController: NavHostController) {
                         container.diagnostics.log(LogCategory.CLICK, "About → developer profile opened")
                         openUrl(context, DEVELOPER_URL)
                     })
+                    ModderRow(onClick = { openUrl(context, "https://github.com/Janedoenocry") })
                     ContributorsRow(onClick = {
                         container.diagnostics.log(LogCategory.CLICK, "About → Contributors opened")
                         navController.navigate(Dest.CONTRIBUTORS)
@@ -454,6 +455,30 @@ private fun DeveloperRow(onClick: () -> Unit) {
                 fontWeight = FontWeight.Bold,
             )
             LeadDeveloperBadge()
+        }
+        Icon(Icons.AutoMirrored.Filled.OpenInNew, contentDescription = null, tint = AnsuColors.TextTertiary, modifier = Modifier.size(18.dp))
+    }
+}
+
+/** Credit for this fork's changes; the original developer stays above. */
+@Composable
+private fun ModderRow(onClick: () -> Unit) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clickable(onClick = onClick)
+            .padding(horizontal = 16.dp, vertical = 16.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        AsyncImage(
+            model = "https://github.com/Janedoenocry.png?size=200",
+            contentDescription = "Aby",
+            contentScale = ContentScale.Crop,
+            modifier = Modifier.size(44.dp).clip(Cookie7Shape).background(AnsuColors.AccentSoft),
+        )
+        Column(modifier = Modifier.weight(1f).padding(start = 14.dp)) {
+            Text(text = "Aby", color = AnsuColors.Accent, fontSize = 16.sp, fontWeight = FontWeight.Bold)
+            Text(text = "Modder \u2022 Tema Lavender", color = AnsuColors.TextSecondary, fontSize = 12.5.sp)
         }
         Icon(Icons.AutoMirrored.Filled.OpenInNew, contentDescription = null, tint = AnsuColors.TextTertiary, modifier = Modifier.size(18.dp))
     }
